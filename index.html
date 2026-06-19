@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>TB. BANGUN GRIYA</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0f0f14;--bg2:#1a1a24;--bg3:#22222f;--bg4:#2e2e3e;
+  --orange:#f97316;--orange2:#ea6a0a;--oglow:rgba(249,115,22,.18);
+  --green:#22c55e;--red:#ef4444;--yellow:#eab308;--blue:#3b82f6;
+  --t1:#f1f5f9;--t2:#94a3b8;--t3:#64748b;
+  --bd:#2a2a3a;--r:14px;--rs:8px;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);font-size:14px;min-height:100vh}
+#app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative}
+.page{display:none;flex-direction:column;min-height:100vh;padding-bottom:76px}
+.page.on{display:flex}
+
+/* OVERLAY */
+#splash{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+.splash-logo{font-family:'Sora',sans-serif;font-size:26px;font-weight:800;color:var(--orange);letter-spacing:.5px}
+.splash-sub{font-size:13px;color:var(--t3)}
+.loader-ring{width:40px;height:40px;border:3px solid var(--bd);border-top-color:var(--orange);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* AUTH */
+.auth-bg{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;padding:32px 20px;gap:28px}
+.auth-logo{text-align:center}
+.auth-logo h1{font-family:'Sora',sans-serif;font-size:24px;font-weight:800;color:var(--orange)}
+.auth-logo p{font-size:12px;color:var(--t3);margin-top:4px}
+.auth-card{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r);padding:28px 22px;width:100%}
+.auth-card h2{font-family:'Sora',sans-serif;font-size:18px;font-weight:700;margin-bottom:4px}
+.auth-card .sub{font-size:13px;color:var(--t2);margin-bottom:24px}
+
+/* FORM */
+.fg{margin-bottom:14px}
+.fl{font-size:12px;color:var(--t2);font-weight:500;display:block;margin-bottom:5px}
+.req{color:var(--orange)}
+input.fi,select.fi,textarea.fi{width:100%;padding:12px 14px;background:var(--bg3);border:1.5px solid var(--bd);border-radius:var(--rs);color:var(--t1);font-family:'Inter',sans-serif;font-size:14px;outline:none;transition:.15s;appearance:none;-webkit-appearance:none}
+input.fi:focus,select.fi:focus,textarea.fi:focus{border-color:var(--orange);background:var(--bg4)}
+select.fi{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
+textarea.fi{resize:vertical;min-height:80px}
+.fi-wrap{display:flex}
+.fi-wrap input.fi{border-radius:var(--rs) 0 0 var(--rs);border-right:none}
+.fi-suf{background:var(--bg4);border:1.5px solid var(--bd);border-left:none;padding:0 14px;border-radius:0 var(--rs) var(--rs) 0;color:var(--t2);font-size:13px;display:flex;align-items:center;white-space:nowrap}
+.err{display:none;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);color:var(--red);font-size:12px;padding:10px 12px;border-radius:var(--rs);margin-bottom:14px}
+
+/* BUTTONS */
+.btn{width:100%;padding:14px;border-radius:var(--rs);border:none;font-family:'Sora',sans-serif;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.15s}
+.btn+.btn{margin-top:10px}
+.btn-o{background:var(--orange);color:#fff}
+.btn-o:active{background:var(--orange2)}
+.btn-g{background:var(--bg3);color:var(--t1);border:1.5px solid var(--bd)}
+.btn-r{background:var(--red);color:#fff}
+.btn-sm{width:auto;padding:9px 18px;font-size:13px}
+.link-txt{font-size:12px;color:var(--t3);text-align:center;margin-top:16px}
+.link-txt span{color:var(--orange);cursor:pointer}
+
+/* TOPBAR */
+.tb{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 12px;position:sticky;top:0;background:var(--bg);z-index:50;border-bottom:1px solid var(--bd)}
+.tb-title{font-family:'Sora',sans-serif;font-size:16px;font-weight:700}
+.tb-back{display:flex;align-items:center;gap:6px;background:none;border:none;color:var(--t1);font-size:15px;cursor:pointer;font-family:'Inter',sans-serif}
+.tb-acts{display:flex;gap:8px}
+.ib{width:36px;height:36px;border-radius:50%;background:var(--bg3);border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);font-size:19px;transition:.15s}
+.ib.o{background:var(--orange);border-color:var(--orange);color:#fff}
+
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:var(--bg2);border-top:1px solid var(--bd);display:flex;align-items:center;z-index:100;padding:6px 0 18px}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--t3);cursor:pointer;padding:4px 0}
+.ni i{font-size:23px}
+.ni.on{color:var(--orange)}
+.fab{width:54px;height:54px;border-radius:50%;background:var(--orange);border:none;color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 24px rgba(249,115,22,.45);margin-top:-20px;flex-shrink:0;transition:.15s}
+.fab:active{background:var(--orange2);transform:scale(.96)}
+
+/* SCROLL */
+.sc{flex:1;overflow-y:auto;padding:14px}
+.sc::-webkit-scrollbar{width:0}
+
+/* BRAND HEADER */
+.bh{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 8px}
+.bh-name{font-family:'Sora',sans-serif;font-size:15px;font-weight:800;color:var(--orange)}
+.bh-sub{font-size:10px;color:var(--t3)}
+
+/* WELCOME CARD */
+.wc{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r);padding:16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.wc h3{font-family:'Sora',sans-serif;font-size:15px;font-weight:700}
+.wc p{font-size:11px;color:var(--t2);margin-top:3px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:18px;font-weight:700;color:#fff;flex-shrink:0}
+
+/* STAT GRID */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.sc-card{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r);padding:16px}
+.sc-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px}
+.ic-o{background:var(--oglow);color:var(--orange)}
+.ic-g{background:rgba(34,197,94,.14);color:var(--green)}
+.ic-r{background:rgba(239,68,68,.14);color:var(--red)}
+.ic-y{background:rgba(234,179,8,.14);color:var(--yellow)}
+.sc-lbl{font-size:11px;color:var(--t2);font-weight:500}
+.sc-val{font-family:'Sora',sans-serif;font-size:28px;font-weight:800;line-height:1.1}
+.sc-sub{font-size:11px;color:var(--t3);margin-top:1px}
+
+/* SECTION HDR */
+.sh{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
+.sh h3{font-family:'Sora',sans-serif;font-size:14px;font-weight:700}
+.sh a{font-size:12px;color:var(--orange);cursor:pointer}
+
+/* CARD */
+.card{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden}
+
+/* CHIPS */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
+.chips::-webkit-scrollbar{display:none}
+.chip{padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;border:1.5px solid var(--bd);background:var(--bg3);color:var(--t2);transition:.1s}
+.chip.on{background:var(--orange);color:#fff;border-color:var(--orange)}
+
+/* PRODUCT ITEM */
+.pi{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--bd);cursor:pointer;transition:.1s}
+.pi:last-child{border-bottom:none}
+.pi:active{background:var(--bg3)}
+.pi-thumb{width:46px;height:46px;border-radius:10px;background:var(--bg4);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--t3)}
+.pi-info{flex:1;min-width:0}
+.pi-name{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pi-sat{font-size:11px;color:var(--t3);margin-top:2px}
+.pi-stok{font-size:12px;font-weight:600;margin-top:2px}
+.ok{color:var(--green)}
+.low{color:var(--red)}
+.pi-price{font-size:13px;font-weight:600;white-space:nowrap;text-align:right}
+.pi-arr{color:var(--t3);font-size:18px;flex-shrink:0}
+
+/* MUTASI ITEM */
+.mi{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--bd)}
+.mi:last-child{border-bottom:none}
+.mi-ic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+.mi-info{flex:1;min-width:0}
+.mi-name{font-weight:600;font-size:13px}
+.mi-sub{font-size:11px;color:var(--t2);margin-top:2px}
+.mi-r{text-align:right;flex-shrink:0}
+.mi-qty{font-size:13px;font-weight:700}
+.badge{display:inline-flex;padding:2px 10px;border-radius:20px;font-size:10px;font-weight:700}
+.bg{background:rgba(34,197,94,.14);color:var(--green)}
+.br{background:rgba(239,68,68,.14);color:var(--red)}
+
+/* LOW STOCK ITEM */
+.li{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--bd)}
+.li:last-child{border-bottom:none}
+.li-ic{width:38px;height:38px;border-radius:9px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:19px;color:var(--t3);flex-shrink:0}
+.li-info{flex:1}
+.li-name{font-size:13px;font-weight:600}
+.li-stok{font-size:11px;color:var(--red);font-weight:600;margin-top:2px}
+
+/* DETAIL */
+.dh{width:100%;height:180px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:64px;color:var(--t3)}
+.dr{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--bd);font-size:13px}
+.dr:last-child{border-bottom:none}
+.dk{color:var(--t2)}
+.sb-grid{display:grid;grid-template-columns:1fr 1fr}
+.sb{padding:16px 18px 14px}
+.sb-lbl{font-size:11px;color:var(--t2);margin-bottom:4px}
+.sb-val{font-family:'Sora',sans-serif;font-size:26px;font-weight:800}
+
+/* MENU */
+.menu-i{display:flex;align-items:center;gap:14px;padding:16px 18px;border-bottom:1px solid var(--bd);cursor:pointer;transition:.1s}
+.menu-i:active{background:var(--bg3)}
+.menu-i i{font-size:21px;color:var(--t2)}
+.menu-i span{flex:1;font-size:14px;font-weight:500}
+.menu-i.red i,.menu-i.red span{color:var(--red)}
+
+/* LAPORAN */
+.lt{width:100%;border-collapse:collapse}
+.lt td{padding:10px 0;border-bottom:1px solid var(--bd);font-size:13px}
+.lt td:last-child{text-align:right;font-weight:600}
+.lt tr:last-child td{border-bottom:none}
+
+/* MODAL */
+.mo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:500;align-items:flex-end;justify-content:center}
+.mo.on{display:flex}
+.mo-box{background:var(--bg2);border-radius:var(--r) var(--r) 0 0;width:100%;max-width:430px;padding:24px 20px 36px;border-top:1px solid var(--bd)}
+.mo-box h3{font-family:'Sora',sans-serif;font-size:16px;font-weight:700;margin-bottom:10px}
+.mo-box p{font-size:13px;color:var(--t2);margin-bottom:4px}
+.mo-btns{display:flex;gap:10px;margin-top:20px}
+
+/* FAB SHEET */
+.fs{display:none;position:fixed;inset:0;z-index:400}
+.fs.on{display:block}
+.fs-bg{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.fs-box{position:absolute;bottom:84px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:400px;background:var(--bg2);border-radius:var(--r);border:1px solid var(--bd);overflow:hidden}
+.fo{display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;border-bottom:1px solid var(--bd);transition:.1s}
+.fo:last-child{border-bottom:none}
+.fo:active{background:var(--bg3)}
+.fo-ic{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:23px;flex-shrink:0}
+.fo span{font-size:14px;font-weight:600}
+
+/* TOAST */
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--bg3);border:1.5px solid var(--bd);color:var(--t1);padding:11px 20px;border-radius:30px;font-size:13px;font-weight:600;box-shadow:0 6px 24px rgba(0,0,0,.5);z-index:999;display:none;align-items:center;gap:8px;white-space:nowrap;max-width:90vw}
+#toast.on{display:flex}
+#toast.s{border-color:var(--green)}
+#toast.e{border-color:var(--red)}
+
+/* EMPTY */
+.empty{text-align:center;padding:48px 20px;color:var(--t3)}
+.empty i{font-size:52px;margin-bottom:14px;display:block}
+.empty p{font-size:13px}
+
+/* STOK INFO */
+.si{font-size:12px;font-weight:600;text-align:right;margin-bottom:8px;padding:8px 12px;border-radius:var(--rs);display:none}
+
+/* PROFIL HDR */
+.ph{display:flex;align-items:center;gap:16px;padding:20px 18px;background:var(--bg2);border-bottom:1px solid var(--bd)}
+.ph-av{width:56px;height:56px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:26px;font-weight:700;color:#fff;flex-shrink:0}
+.ph-name{font-family:'Sora',sans-serif;font-size:17px;font-weight:700}
+.ph-email{font-size:12px;color:var(--t2);margin-top:2px}
+.online{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--green);margin-top:4px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-logo">TB. BANGUN GRIYA</div>
+  <div class="splash-sub">Sistem Inventaris</div>
+  <div class="loader-ring"></div>
+</div>
+
+<div id="app">
+
+<!-- ═══ LOGIN ═══ -->
+<div id="p-login" class="page">
+  <div class="auth-bg">
+    <div class="auth-logo">
+      <h1>TB. BANGUN GRIYA</h1>
+      <p>Sistem Inventaris Toko Besi</p>
+    </div>
+    <div class="auth-card">
+      <h2>Masuk</h2>
+      <p class="sub">Login untuk mengelola inventaris toko</p>
+      <div class="fg"><label class="fl">Email</label><input class="fi" id="l-email" type="email" placeholder="email@contoh.com"></div>
+      <div class="fg"><label class="fl">Password</label><input class="fi" id="l-pass" type="password" placeholder="Password"></div>
+      <div class="err" id="l-err"></div>
+      <button class="btn btn-o" onclick="doLogin()"><i class="ti ti-login"></i> Masuk</button>
+      <p class="link-txt">Belum punya akun? <span onclick="pg('register')">Daftar di sini</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ REGISTER ═══ -->
+<div id="p-register" class="page">
+  <div class="auth-bg">
+    <div class="auth-logo">
+      <h1>TB. BANGUN GRIYA</h1>
+      <p>Buat Akun Baru</p>
+    </div>
+    <div class="auth-card">
+      <h2>Daftar</h2>
+      <p class="sub">Buat akun untuk mulai menggunakan sistem</p>
+      <div class="fg"><label class="fl">Nama Lengkap</label><input class="fi" id="r-nama" type="text" placeholder="Nama lengkap Anda"></div>
+      <div class="fg"><label class="fl">Email</label><input class="fi" id="r-email" type="email" placeholder="email@contoh.com"></div>
+      <div class="fg"><label class="fl">Password</label><input class="fi" id="r-pass" type="password" placeholder="Min. 6 karakter"></div>
+      <div class="err" id="r-err"></div>
+      <button class="btn btn-o" onclick="doRegister()"><i class="ti ti-user-plus"></i> Daftar Sekarang</button>
+      <p class="link-txt">Sudah punya akun? <span onclick="pg('login')">Masuk di sini</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ HOME ═══ -->
+<div id="p-home" class="page">
+  <div class="bh">
+    <div><div class="bh-name">TB. BANGUN GRIYA</div><div class="bh-sub">Sistem Inventaris</div></div>
+    <div class="ib" onclick="goProfile()"><i class="ti ti-user-circle"></i></div>
+  </div>
+  <div class="sc">
+    <div class="wc">
+      <div class="wc-text"><h3 id="h-greet">Selamat datang!</h3><p id="h-date">—</p></div>
+      <div class="av" id="h-av">A</div>
+    </div>
+    <div class="sh" style="margin-bottom:12px"><h3>Ringkasan Hari Ini</h3></div>
+    <div class="sg">
+      <div class="sc-card"><div class="sc-icon ic-o"><i class="ti ti-package"></i></div><div class="sc-lbl">Total Produk</div><div class="sc-val" id="h-tp">—</div><div class="sc-sub">produk</div></div>
+      <div class="sc-card"><div class="sc-icon ic-g"><i class="ti ti-arrow-down-circle"></i></div><div class="sc-lbl">Stok Masuk</div><div class="sc-val" id="h-sm">—</div><div class="sc-sub">hari ini</div></div>
+      <div class="sc-card"><div class="sc-icon ic-r"><i class="ti ti-arrow-up-circle"></i></div><div class="sc-lbl">Stok Keluar</div><div class="sc-val" id="h-sk">—</div><div class="sc-sub">hari ini</div></div>
+      <div class="sc-card"><div class="sc-icon ic-y"><i class="ti ti-alert-triangle"></i></div><div class="sc-lbl">Stok Menipis</div><div class="sc-val" id="h-mn">—</div><div class="sc-sub">produk</div></div>
+    </div>
+    <div class="sh"><h3>Stok Menipis <span style="font-weight:400;color:var(--red);font-size:11px;">(Perlu Restok)</span></h3><a onclick="nav('produk')">Lihat semua</a></div>
+    <div class="card"><div id="h-low"><div class="empty"><i class="ti ti-loader" style="animation:spin .8s linear infinite"></i><p>Memuat...</p></div></div></div>
+  </div>
+  <nav class="bnav">
+    <div class="ni on" onclick="nav('home')"><i class="ti ti-home"></i><span>Beranda</span></div>
+    <div class="ni" onclick="nav('produk')"><i class="ti ti-package"></i><span>Produk</span></div>
+    <button class="fab" onclick="openFab()"><i class="ti ti-plus"></i></button>
+    <div class="ni" onclick="nav('mutasi')"><i class="ti ti-arrows-exchange"></i><span>Mutasi</span></div>
+    <div class="ni" onclick="nav('laporan')"><i class="ti ti-chart-bar"></i><span>Laporan</span></div>
+  </nav>
+</div>
+
+<!-- ═══ PRODUK ═══ -->
+<div id="p-produk" class="page">
+  <div class="tb"><div class="tb-title">Produk</div><div class="tb-acts"><div class="ib o" onclick="goProdukForm()"><i class="ti ti-plus"></i></div></div></div>
+  <div class="sc" style="padding-top:10px">
+    <div style="position:relative;margin-bottom:12px"><i class="ti ti-search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--t3);font-size:18px;pointer-events:none"></i><input class="fi" style="padding-left:40px" id="p-search" placeholder="Cari produk..." oninput="renderProduk()"></div>
+    <div class="chips" id="p-chips">
+      <div class="chip on" onclick="setKat('Semua',this)">Semua</div>
+      <div class="chip" onclick="setKat('Besi',this)">Besi</div>
+      <div class="chip" onclick="setKat('Semen',this)">Semen</div>
+      <div class="chip" onclick="setKat('Pipa',this)">Pipa</div>
+      <div class="chip" onclick="setKat('Cat',this)">Cat</div>
+      <div class="chip" onclick="setKat('Genteng',this)">Genteng</div>
+      <div class="chip" onclick="setKat('Lainnya',this)">Lainnya</div>
+    </div>
+    <div class="card" id="p-list"><div class="empty"><i class="ti ti-loader" style="animation:spin .8s linear infinite"></i><p>Memuat...</p></div></div>
+  </div>
+  <nav class="bnav">
+    <div class="ni" onclick="nav('home')"><i class="ti ti-home"></i><span>Beranda</span></div>
+    <div class="ni on" onclick="nav('produk')"><i class="ti ti-package"></i><span>Produk</span></div>
+    <button class="fab" onclick="openFab()"><i class="ti ti-plus"></i></button>
+    <div class="ni" onclick="nav('mutasi')"><i class="ti ti-arrows-exchange"></i><span>Mutasi</span></div>
+    <div class="ni" onclick="nav('laporan')"><i class="ti ti-chart-bar"></i><span>Laporan</span></div>
+  </nav>
+</div>
+
+<!-- ═══ FORM PRODUK ═══ -->
+<div id="p-form-produk" class="page">
+  <div class="tb"><button class="tb-back" onclick="goBack()"><i class="ti ti-arrow-left"></i> <span id="fp-ttl">Tambah Produk</span></button></div>
+  <div class="sc">
+    <input type="hidden" id="fp-id">
+    <div class="fg"><label class="fl">Nama Produk <span class="req">*</span></label><input class="fi" id="fp-nama" placeholder="Contoh: Besi Hollow 4x4 cm"></div>
+    <div class="fg"><label class="fl">Kategori <span class="req">*</span></label>
+      <select class="fi" id="fp-kat">
+        <option value="">-- Pilih Kategori --</option>
+        <option>Besi</option><option>Semen</option><option>Pipa</option><option>Cat</option><option>Genteng</option><option>Paku</option><option>Kawat</option><option>Lainnya</option>
+      </select>
+    </div>
+    <div class="fg"><label class="fl">Satuan <span class="req">*</span></label><input class="fi" id="fp-sat" placeholder="batang / zak / kg / lembar / kaleng..."></div>
+    <div class="fg"><label class="fl">Stok Awal</label><input class="fi" id="fp-stok" type="number" placeholder="0" min="0"></div>
+    <div class="fg"><label class="fl">Harga Beli (Rp)</label><input class="fi" id="fp-hb" type="number" placeholder="0"></div>
+    <div class="fg"><label class="fl">Harga Jual (Rp)</label><input class="fi" id="fp-hj" type="number" placeholder="0"></div>
+    <div class="fg"><label class="fl">Stok Minimum Alert</label><input class="fi" id="fp-sm" type="number" placeholder="10"></div>
+    <button class="btn btn-o" onclick="saveProduk()"><i class="ti ti-device-floppy"></i> Simpan Produk</button>
+    <button class="btn btn-g" onclick="goBack()">Batal</button>
+  </div>
+</div>
+
+<!-- ═══ DETAIL PRODUK ═══ -->
+<div id="p-detail" class="page">
+  <div class="tb"><button class="tb-back" onclick="goBack()"><i class="ti ti-arrow-left"></i> Detail Produk</button></div>
+  <div class="sc" style="padding:0">
+    <div class="dh"><i class="ti ti-package"></i></div>
+    <div style="padding:16px">
+      <div id="d-nama" style="font-family:'Sora',sans-serif;font-size:21px;font-weight:800;margin-bottom:2px"></div>
+      <div id="d-sat" style="font-size:13px;color:var(--t2);margin-bottom:16px"></div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="sb-grid" style="border-bottom:1px solid var(--bd)">
+          <div class="sb"><div class="sb-lbl">Stok Tersedia</div><div class="sb-val" id="d-stok">—</div></div>
+          <div class="sb" style="border-left:1px solid var(--bd)"><div class="sb-lbl">Stok Minimum</div><div class="sb-val" id="d-sm" style="color:var(--orange)">—</div></div>
+        </div>
+        <div style="padding:0 18px">
+          <div class="dr"><span class="dk">Harga Beli</span><span id="d-hb">—</span></div>
+          <div class="dr"><span class="dk">Harga Jual</span><span id="d-hj">—</span></div>
+          <div class="dr"><span class="dk">Kategori</span><span id="d-kat">—</span></div>
+          <div class="dr"><span class="dk">Satuan</span><span id="d-sat2">—</span></div>
+          <div class="dr"><span class="dk">Terakhir Update</span><span id="d-upd">—</span></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-g" style="flex:1" onclick="editDetail()"><i class="ti ti-edit"></i> Edit</button>
+        <button class="btn btn-o" style="flex:1" onclick="mutasiDetail()"><i class="ti ti-arrows-exchange"></i> Mutasi</button>
+      </div>
+      <button class="btn btn-g" style="margin-top:10px;border-color:var(--red);color:var(--red)" onclick="openModal('m-del')"><i class="ti ti-trash"></i> Hapus Produk</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ STOK MASUK ═══ -->
+<div id="p-masuk" class="page">
+  <div class="tb"><button class="tb-back" onclick="goBack()"><i class="ti ti-arrow-left"></i> Tambah Stok Masuk</button></div>
+  <div class="sc">
+    <div class="fg"><label class="fl">Produk <span class="req">*</span></label><select class="fi" id="sm-p" onchange="smChange()"><option value="">-- Pilih Produk --</option></select></div>
+    <div class="fg"><label class="fl">Jumlah <span class="req">*</span></label><div class="fi-wrap"><input class="fi" id="sm-jml" type="number" placeholder="0" min="1"><span class="fi-suf" id="sm-sat">—</span></div></div>
+    <div class="fg"><label class="fl">Harga Beli (Rp)</label><input class="fi" id="sm-hrg" type="number" placeholder="0"></div>
+    <div class="fg"><label class="fl">Supplier <span class="req">*</span></label><input class="fi" id="sm-sup" placeholder="CV. Maju Jaya" list="dl-sup"><datalist id="dl-sup"><option>CV. Maju Jaya</option><option>CV. Sumber Bangunan</option><option>PT. Bahan Bangunan Utama</option><option>Supplier Umum</option></datalist></div>
+    <div class="fg"><label class="fl">Tanggal <span class="req">*</span></label><input class="fi" id="sm-tgl" type="date"></div>
+    <div class="fg"><label class="fl">Keterangan</label><textarea class="fi" id="sm-ket" placeholder="Opsional..."></textarea></div>
+    <button class="btn btn-o" onclick="saveMasuk()"><i class="ti ti-circle-arrow-down"></i> Simpan Stok Masuk</button>
+  </div>
+</div>
+
+<!-- ═══ STOK KELUAR ═══ -->
+<div id="p-keluar" class="page">
+  <div class="tb"><button class="tb-back" onclick="goBack()"><i class="ti ti-arrow-left"></i> Tambah Stok Keluar</button></div>
+  <div class="sc">
+    <div class="fg"><label class="fl">Produk <span class="req">*</span></label><select class="fi" id="sk-p" onchange="skChange()"><option value="">-- Pilih Produk --</option></select></div>
+    <div class="si" id="sk-info"></div>
+    <div class="fg"><label class="fl">Jumlah <span class="req">*</span></label><div class="fi-wrap"><input class="fi" id="sk-jml" type="number" placeholder="0" min="1"><span class="fi-suf" id="sk-sat">—</span></div></div>
+    <div class="fg"><label class="fl">Harga Jual (Rp)</label><input class="fi" id="sk-hrg" type="number" placeholder="0"></div>
+    <div class="fg"><label class="fl">Pembeli</label><input class="fi" id="sk-pem" placeholder="Nama pembeli (opsional)"></div>
+    <div class="fg"><label class="fl">Tanggal <span class="req">*</span></label><input class="fi" id="sk-tgl" type="date"></div>
+    <div class="fg"><label class="fl">Keterangan</label><textarea class="fi" id="sk-ket" placeholder="Opsional..."></textarea></div>
+    <button class="btn btn-o" onclick="saveKeluar()"><i class="ti ti-circle-arrow-up"></i> Simpan Stok Keluar</button>
+  </div>
+</div>
+
+<!-- ═══ MUTASI ═══ -->
+<div id="p-mutasi" class="page">
+  <div class="tb"><div class="tb-title">Mutasi Stok</div><div class="tb-acts"><div class="ib" onclick="renderMutasi()"><i class="ti ti-refresh"></i></div></div></div>
+  <div class="sc" style="padding-top:10px">
+    <div style="position:relative;margin-bottom:12px"><i class="ti ti-search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--t3);font-size:18px;pointer-events:none"></i><input class="fi" style="padding-left:40px" id="mut-q" placeholder="Cari mutasi..." oninput="renderMutasi()"></div>
+    <div class="chips">
+      <div class="chip on" onclick="setMutF('Semua',this)">Semua</div>
+      <div class="chip" onclick="setMutF('masuk',this)">Masuk</div>
+      <div class="chip" onclick="setMutF('keluar',this)">Keluar</div>
+    </div>
+    <div class="card" id="mut-list"><div class="empty"><i class="ti ti-loader" style="animation:spin .8s linear infinite"></i><p>Memuat...</p></div></div>
+  </div>
+  <nav class="bnav">
+    <div class="ni" onclick="nav('home')"><i class="ti ti-home"></i><span>Beranda</span></div>
+    <div class="ni" onclick="nav('produk')"><i class="ti ti-package"></i><span>Produk</span></div>
+    <button class="fab" onclick="openFab()"><i class="ti ti-plus"></i></button>
+    <div class="ni on" onclick="nav('mutasi')"><i class="ti ti-arrows-exchange"></i><span>Mutasi</span></div>
+    <div class="ni" onclick="nav('laporan')"><i class="ti ti-chart-bar"></i><span>Laporan</span></div>
+  </nav>
+</div>
+
+<!-- ═══ LAPORAN ═══ -->
+<div id="p-laporan" class="page">
+  <div class="tb"><div class="tb-title">Laporan</div></div>
+  <div class="sc">
+    <div class="fg"><label class="fl">Rentang Tanggal</label>
+      <div style="display:flex;gap:8px;align-items:center">
+        <input class="fi" id="lap-dr" type="date" style="flex:1">
+        <span style="color:var(--t3);flex-shrink:0">s/d</span>
+        <input class="fi" id="lap-sp" type="date" style="flex:1">
+      </div>
+    </div>
+    <button class="btn btn-o" onclick="tampilLap()" style="margin-bottom:20px"><i class="ti ti-search"></i> Tampilkan Laporan</button>
+    <div id="lap-res" style="display:none">
+      <div class="sh"><h3>Ringkasan</h3></div>
+      <div class="card" style="padding:0 18px;margin-bottom:16px">
+        <table class="lt">
+          <tr><td style="color:var(--t2)">Total Stok Masuk</td><td id="lt-m" style="color:var(--green)">—</td></tr>
+          <tr><td style="color:var(--t2)">Total Stok Keluar</td><td id="lt-k" style="color:var(--red)">—</td></tr>
+          <tr><td style="color:var(--t2)">Total Mutasi</td><td id="lt-t">—</td></tr>
+          <tr><td style="color:var(--t2)">Produk Menipis</td><td id="lt-mn" style="color:var(--orange)">—</td></tr>
+        </table>
+      </div>
+      <div style="display:flex;gap:10px;margin-bottom:20px">
+        <button class="btn btn-g" onclick="printLap()" style="flex:1"><i class="ti ti-printer"></i> Cetak</button>
+        <button class="btn btn-g" onclick="exportCSV()" style="flex:1"><i class="ti ti-file-export"></i> Export CSV</button>
+      </div>
+      <div class="sh"><h3>Detail Mutasi</h3></div>
+      <div class="card" id="lap-det"></div>
+    </div>
+  </div>
+  <nav class="bnav">
+    <div class="ni" onclick="nav('home')"><i class="ti ti-home"></i><span>Beranda</span></div>
+    <div class="ni" onclick="nav('produk')"><i class="ti ti-package"></i><span>Produk</span></div>
+    <button class="fab" onclick="openFab()"><i class="ti ti-plus"></i></button>
+    <div class="ni" onclick="nav('mutasi')"><i class="ti ti-arrows-exchange"></i><span>Mutasi</span></div>
+    <div class="ni on" onclick="nav('laporan')"><i class="ti ti-chart-bar"></i><span>Laporan</span></div>
+  </nav>
+</div>
+
+<!-- ═══ PROFIL ═══ -->
+<div id="p-profil" class="page">
+  <div class="tb"><button class="tb-back" onclick="goBack()"><i class="ti ti-arrow-left"></i></button><div class="tb-title">TB. BANGUN GRIYA</div></div>
+  <div style="padding-bottom:32px">
+    <div class="ph">
+      <div class="ph-av" id="pr-av">A</div>
+      <div><div class="ph-name" id="pr-nm">—</div><div class="ph-email" id="pr-em">—</div><div class="online"><div class="dot"></div> Online</div></div>
+    </div>
+    <div class="card" style="margin:16px;overflow:hidden">
+      <div class="menu-i" onclick="nav('home')"><i class="ti ti-home"></i><span>Beranda</span><i class="ti ti-chevron-right" style="color:var(--t3)"></i></div>
+      <div class="menu-i" onclick="nav('produk')"><i class="ti ti-package"></i><span>Produk</span><i class="ti ti-chevron-right" style="color:var(--t3)"></i></div>
+      <div class="menu-i" onclick="nav('masuk')"><i class="ti ti-arrow-down-circle"></i><span>Stok Masuk</span><i class="ti ti-chevron-right" style="color:var(--t3)"></i></div>
+      <div class="menu-i" onclick="nav('keluar')"><i class="ti ti-arrow-up-circle"></i><span>Stok Keluar</span><i class="ti ti-chevron-right" style="color:var(--t3)"></i></div>
+      <div class="menu-i" onclick="nav('mutasi')"><i class="ti ti-arrows-exchange"></i><span>Mutasi Stok</span><i class="ti ti-chevron-right" style="color:var(--t3)"></i></div>
+      <div class="menu-i" onclick="nav('laporan')"><i class="ti ti-chart-bar"></i><span>Laporan</span><i class="ti ti-chevron-right" style="color:var(--t3)"></i></div>
+      <div class="menu-i red" onclick="doLogout()"><i class="ti ti-logout"></i><span>Logout</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FAB SHEET ═══ -->
+<div class="fs" id="fab-s">
+  <div class="fs-bg" onclick="closeFab()"></div>
+  <div class="fs-box">
+    <div class="fo" onclick="closeFab();goProdukForm()"><div class="fo-ic ic-o"><i class="ti ti-package"></i></div><span>Tambah Produk Baru</span></div>
+    <div class="fo" onclick="closeFab();nav('masuk')"><div class="fo-ic ic-g"><i class="ti ti-arrow-down-circle"></i></div><span>Catat Stok Masuk</span></div>
+    <div class="fo" onclick="closeFab();nav('keluar')"><div class="fo-ic ic-r"><i class="ti ti-arrow-up-circle"></i></div><span>Catat Stok Keluar</span></div>
+  </div>
+</div>
+
+<!-- ═══ MODAL DELETE ═══ -->
+<div class="mo" id="m-del">
+  <div class="mo-box">
+    <h3>Hapus Produk?</h3>
+    <p>Produk dan semua riwayat mutasinya akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.</p>
+    <div class="mo-btns">
+      <button class="btn btn-g" style="flex:1" onclick="closeModal('m-del')">Batal</button>
+      <button class="btn btn-r" style="flex:1" onclick="confirmDel()"><i class="ti ti-trash"></i> Hapus</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+import { getFirestore, collection, doc, addDoc, setDoc, getDoc, getDocs, updateDoc, deleteDoc, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+// ── FIREBASE INIT ──
+const app = initializeApp({
+  apiKey: "AIzaSyAV8Nim5F4eJ65cwQw3nYG6xfEFm9382kM",
+  authDomain: "tb-bangun-griya-3d6ef.firebaseapp.com",
+  projectId: "tb-bangun-griya-3d6ef",
+  storageBucket: "tb-bangun-griya-3d6ef.firebasestorage.app",
+  messagingSenderId: "845692581728",
+  appId: "1:845692581728:web:ed7bbe77973eca8e525005"
+});
+const auth = getAuth(app);
+const db   = getFirestore(app);
+
+// ── STATE ──
+let me = null, curPage = 'login', history = [];
+let katFilter = 'Semua', mutFilter = 'Semua';
+let detailId = null, lapData = [], cache = [];
+
+// ── UTILS ──
+const rp  = n => 'Rp ' + Number(n||0).toLocaleString('id-ID');
+const today = () => new Date().toISOString().split('T')[0];
+const fmtTs = ts => {
+  if(!ts) return '—';
+  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  return d.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'})
+       + ' ' + d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+};
+const fmtD = ts => {
+  if(!ts) return '—';
+  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  return d.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});
+};
+
+function toast(msg, type='s') {
+  const el = document.getElementById('toast');
+  el.innerHTML = `<i class="ti ti-${type==='s'?'check':'x'}"></i> ${msg}`;
+  el.className = `on ${type}`;
+  setTimeout(() => el.className = '', 2800);
+}
+
+// ── NAVIGATION ──
+function pg(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+  document.getElementById('p-'+id).classList.add('on');
+  curPage = id; window.scrollTo(0,0);
+}
+window.pg = pg;
+
+window.nav = function(name) {
+  history = [];
+  if(name==='home')    { pg('home');    loadHome(); }
+  else if(name==='produk')  { pg('produk');  renderProduk(); }
+  else if(name==='mutasi')  { pg('mutasi');  renderMutasi(); }
+  else if(name==='laporan') { pg('laporan'); initLap(); }
+  else if(name==='masuk')   { pg('masuk');   initMasuk(); }
+  else if(name==='keluar')  { pg('keluar');  initKeluar(); }
+};
+
+function push(id) { history.push(curPage); pg(id); }
+
+window.goBack = function() {
+  if(history.length) {
+    const prev = history.pop(); pg(prev);
+    if(prev==='home') loadHome();
+    else if(prev==='produk') renderProduk();
+    else if(prev==='mutasi') renderMutasi();
+  } else nav('home');
+};
+
+window.goProfile = function() {
+  push('profil');
+  const n = me?.displayName||'Admin';
+  document.getElementById('pr-nm').textContent = n;
+  document.getElementById('pr-em').textContent = me?.email||'—';
+  document.getElementById('pr-av').textContent = n[0].toUpperCase();
+};
+
+window.openFab   = () => document.getElementById('fab-s').classList.add('on');
+window.closeFab  = () => document.getElementById('fab-s').classList.remove('on');
+window.openModal = id => document.getElementById(id).classList.add('on');
+window.closeModal= id => document.getElementById(id).classList.remove('on');
+
+// ── AUTH ──
+window.doLogin = async function() {
+  const email = document.getElementById('l-email').value.trim();
+  const pass  = document.getElementById('l-pass').value;
+  const err   = document.getElementById('l-err');
+  err.style.display = 'none';
+  try { await signInWithEmailAndPassword(auth, email, pass); }
+  catch(e) {
+    err.style.display = 'block';
+    err.textContent = e.code === 'auth/invalid-credential' ? 'Email atau password salah.' : 'Gagal: ' + e.message;
+  }
+};
+
+window.doRegister = async function() {
+  const nama  = document.getElementById('r-nama').value.trim();
+  const email = document.getElementById('r-email').value.trim();
+  const pass  = document.getElementById('r-pass').value;
+  const err   = document.getElementById('r-err');
+  err.style.display = 'none';
+  if(!nama||!email||!pass) { err.style.display='block'; err.textContent='Semua field wajib diisi.'; return; }
+  try {
+    const c = await createUserWithEmailAndPassword(auth, email, pass);
+    await updateProfile(c.user, { displayName: nama });
+    toast('Akun berhasil dibuat!');
+  } catch(e) {
+    err.style.display = 'block';
+    err.textContent = e.code==='auth/email-already-in-use' ? 'Email sudah terdaftar.' : 'Gagal: '+e.message;
+  }
+};
+
+window.doLogout = async function() { await signOut(auth); };
+
+onAuthStateChanged(auth, user => {
+  document.getElementById('splash').style.display = 'none';
+  me = user;
+  if(user) nav('home');
+  else pg('login');
+});
+
+// ── HOME ──
+async function loadHome() {
+  const now = new Date();
+  const nama = me?.displayName || 'Admin';
+  document.getElementById('h-date').textContent = now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('h-greet').textContent = 'Selamat datang, '+nama+'!';
+  document.getElementById('h-av').textContent = nama[0].toUpperCase();
+
+  const [pSnap, mSnap] = await Promise.all([
+    getDocs(collection(db,'produk')),
+    getDocs(query(collection(db,'mutasi'), where('tanggal','==',today())))
+  ]);
+
+  const prods = pSnap.docs.map(d=>({id:d.id,...d.data()}));
+  cache = prods;
+  const muts  = mSnap.docs.map(d=>d.data());
+  const masuk  = muts.filter(m=>m.tipe==='masuk').reduce((a,m)=>a+m.jumlah,0);
+  const keluar = muts.filter(m=>m.tipe==='keluar').reduce((a,m)=>a+m.jumlah,0);
+  const menipis = prods.filter(p=>p.stok<=(p.stok_min||0));
+
+  document.getElementById('h-tp').textContent = prods.length;
+  document.getElementById('h-sm').textContent = masuk;
+  document.getElementById('h-sk').textContent = keluar;
+  document.getElementById('h-mn').textContent = menipis.length;
+
+  const low = document.getElementById('h-low');
+  if(!menipis.length) {
+    low.innerHTML = '<div class="empty"><i class="ti ti-circle-check" style="color:var(--green)"></i><p>Semua stok aman!</p></div>';
+    return;
+  }
+  low.innerHTML = '<div style="padding:0 16px">' + menipis.slice(0,5).map(p=>`
+    <div class="li">
+      <div class="li-ic"><i class="ti ti-package"></i></div>
+      <div class="li-info">
+        <div class="li-name">${p.nama}</div>
+        <div class="li-stok">Stok: ${p.stok} ${p.satuan}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:10px;color:var(--t3)">Min</div>
+        <div style="font-size:13px;font-weight:700;color:var(--orange)">${p.stok_min}</div>
+      </div>
+    </div>`).join('') + '</div>';
+}
+
+// ── PRODUK LIST ──
+async function renderProduk() {
+  const q = (document.getElementById('p-search')?.value||'').toLowerCase();
+  const snap = await getDocs(collection(db,'produk'));
+  let prods = snap.docs.map(d=>({id:d.id,...d.data()}));
+  cache = prods;
+  if(katFilter!=='Semua') prods = prods.filter(p=>p.kategori===katFilter);
+  if(q) prods = prods.filter(p=>p.nama.toLowerCase().includes(q));
+  const el = document.getElementById('p-list');
+  if(!prods.length) { el.innerHTML='<div class="empty"><i class="ti ti-package-off"></i><p>Belum ada produk</p></div>'; return; }
+  el.innerHTML = prods.map(p=>`
+    <div class="pi" onclick="goDetail('${p.id}')">
+      <div class="pi-thumb"><i class="ti ti-package"></i></div>
+      <div class="pi-info">
+        <div class="pi-name">${p.nama}</div>
+        <div class="pi-sat">${p.satuan}</div>
+        <div class="pi-stok ${p.stok<=(p.stok_min||0)?'low':'ok'}">Stok: ${p.stok}</div>
+      </div>
+      <div class="pi-price">${rp(p.harga_jual)}</div>
+      <i class="ti ti-chevron-right pi-arr"></i>
+    </div>`).join('');
+}
+window.renderProduk = renderProduk;
+
+window.setKat = function(kat, el) {
+  katFilter = kat;
+  document.querySelectorAll('#p-chips .chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  renderProduk();
+};
+
+// ── DETAIL ──
+window.goDetail = async function(id) {
+  detailId = id;
+  const snap = await getDoc(doc(db,'produk',id));
+  if(!snap.exists()) return;
+  const p = snap.data();
+  document.getElementById('d-nama').textContent = p.nama;
+  document.getElementById('d-sat').textContent  = p.satuan;
+  document.getElementById('d-stok').textContent = p.stok;
+  document.getElementById('d-stok').style.color = p.stok<=(p.stok_min||0)?'var(--red)':'var(--green)';
+  document.getElementById('d-sm').textContent   = p.stok_min||0;
+  document.getElementById('d-hb').textContent   = rp(p.harga_beli);
+  document.getElementById('d-hj').textContent   = rp(p.harga_jual);
+  document.getElementById('d-kat').textContent  = p.kategori;
+  document.getElementById('d-sat2').textContent = p.satuan;
+  document.getElementById('d-upd').textContent  = fmtTs(p.updated);
+  push('detail');
+};
+
+window.editDetail = () => goProdukForm(detailId);
+window.mutasiDetail = () => { closeFab(); nav('masuk'); setTimeout(()=>{ const s=document.getElementById('sm-p'); if(s&&detailId){s.value=detailId; smChange();} },300); };
+
+window.confirmDel = async function() {
+  if(!detailId) return;
+  await deleteDoc(doc(db,'produk',detailId));
+  const ms = await getDocs(query(collection(db,'mutasi'),where('produk_id','==',detailId)));
+  for(const d of ms.docs) await deleteDoc(d.ref);
+  closeModal('m-del'); toast('Produk dihapus'); goBack(); renderProduk();
+};
+
+// ── FORM PRODUK ──
+window.goProdukForm = async function(id=null) {
+  ['fp-nama','fp-sat','fp-stok','fp-hb','fp-hj','fp-sm'].forEach(x=>document.getElementById(x).value='');
+  document.getElementById('fp-kat').value = '';
+  document.getElementById('fp-id').value  = id||'';
+  document.getElementById('fp-ttl').textContent = id ? 'Edit Produk' : 'Tambah Produk';
+  if(id) {
+    const s = await getDoc(doc(db,'produk',id));
+    if(s.exists()) {
+      const p = s.data();
+      document.getElementById('fp-nama').value = p.nama;
+      document.getElementById('fp-kat').value  = p.kategori;
+      document.getElementById('fp-sat').value  = p.satuan;
+      document.getElementById('fp-stok').value = p.stok;
+      document.getElementById('fp-hb').value   = p.harga_beli;
+      document.getElementById('fp-hj').value   = p.harga_jual;
+      document.getElementById('fp-sm').value   = p.stok_min;
+    }
+  }
+  push('form-produk');
+};
+
+window.saveProduk = async function() {
+  const id    = document.getElementById('fp-id').value;
+  const nama  = document.getElementById('fp-nama').value.trim();
+  const kat   = document.getElementById('fp-kat').value;
+  const sat   = document.getElementById('fp-sat').value.trim();
+  const stok  = parseInt(document.getElementById('fp-stok').value)||0;
+  const hb    = parseInt(document.getElementById('fp-hb').value)||0;
+  const hj    = parseInt(document.getElementById('fp-hj').value)||0;
+  const sm    = parseInt(document.getElementById('fp-sm').value)||10;
+  if(!nama||!kat||!sat) { toast('Nama, kategori & satuan wajib diisi','e'); return; }
+  const data = { nama, kategori:kat, satuan:sat, stok, harga_beli:hb, harga_jual:hj, stok_min:sm, updated:serverTimestamp() };
+  if(id) { await setDoc(doc(db,'produk',id), data, {merge:true}); toast('Produk diperbarui'); }
+  else   { await addDoc(collection(db,'produk'), data); toast('Produk ditambahkan'); }
+  goBack(); renderProduk();
+};
+
+// ── STOK MASUK ──
+async function initMasuk() {
+  const snap = await getDocs(collection(db,'produk'));
+  cache = snap.docs.map(d=>({id:d.id,...d.data()}));
+  const sel = document.getElementById('sm-p');
+  sel.innerHTML = '<option value="">-- Pilih Produk --</option>' + cache.map(p=>`<option value="${p.id}">${p.nama}</option>`).join('');
+  ['sm-jml','sm-hrg','sm-sup','sm-ket'].forEach(x=>document.getElementById(x).value='');
+  document.getElementById('sm-tgl').value = today();
+  document.getElementById('sm-sat').textContent = '—';
+}
+
+window.smChange = function() {
+  const id = document.getElementById('sm-p').value;
+  const p  = cache.find(x=>x.id===id);
+  document.getElementById('sm-sat').textContent = p ? p.satuan : '—';
+  if(p) document.getElementById('sm-hrg').value = p.harga_beli;
+};
+
+window.saveMasuk = async function() {
+  const pid  = document.getElementById('sm-p').value;
+  const jml  = parseInt(document.getElementById('sm-jml').value);
+  const hrg  = parseInt(document.getElementById('sm-hrg').value)||0;
+  const sup  = document.getElementById('sm-sup').value.trim();
+  const tgl  = document.getElementById('sm-tgl').value;
+  const ket  = document.getElementById('sm-ket').value.trim();
+  if(!pid||!jml||jml<1) { toast('Pilih produk & isi jumlah','e'); return; }
+  if(!sup)  { toast('Nama supplier wajib diisi','e'); return; }
+  if(!tgl)  { toast('Tanggal wajib diisi','e'); return; }
+  const snap = await getDoc(doc(db,'produk',pid));
+  if(!snap.exists()) return;
+  const p = snap.data();
+  await updateDoc(doc(db,'produk',pid), { stok: p.stok+jml, updated: serverTimestamp() });
+  await addDoc(collection(db,'mutasi'), { produk_id:pid, produk_nama:p.nama, tipe:'masuk', jumlah:jml, harga:hrg, pihak:sup, tanggal:tgl, keterangan:ket, created_at:serverTimestamp() });
+  toast(`+${jml} ${p.satuan} berhasil dicatat`);
+  goBack(); loadHome();
+};
+
+// ── STOK KELUAR ──
+async function initKeluar() {
+  const snap = await getDocs(collection(db,'produk'));
+  cache = snap.docs.map(d=>({id:d.id,...d.data()}));
+  const sel = document.getElementById('sk-p');
+  sel.innerHTML = '<option value="">-- Pilih Produk --</option>' + cache.map(p=>`<option value="${p.id}">${p.nama} (Stok: ${p.stok})</option>`).join('');
+  ['sk-jml','sk-hrg','sk-pem','sk-ket'].forEach(x=>document.getElementById(x).value='');
+  document.getElementById('sk-tgl').value = today();
+  document.getElementById('sk-sat').textContent = '—';
+  document.getElementById('sk-info').style.display = 'none';
+}
+
+window.skChange = function() {
+  const id  = document.getElementById('sk-p').value;
+  const p   = cache.find(x=>x.id===id);
+  const inf = document.getElementById('sk-info');
+  if(!p) { document.getElementById('sk-sat').textContent='—'; inf.style.display='none'; return; }
+  document.getElementById('sk-sat').textContent = p.satuan;
+  document.getElementById('sk-hrg').value = p.harga_jual;
+  inf.style.display = 'block';
+  inf.textContent   = `Stok tersedia: ${p.stok} ${p.satuan}`;
+  inf.style.background = p.stok<=(p.stok_min||0) ? 'rgba(239,68,68,.12)' : 'rgba(34,197,94,.12)';
+  inf.style.color      = p.stok<=(p.stok_min||0) ? 'var(--red)' : 'var(--green)';
+};
+
+window.saveKeluar = async function() {
+  const pid = document.getElementById('sk-p').value;
+  const jml = parseInt(document.getElementById('sk-jml').value);
+  const hrg = parseInt(document.getElementById('sk-hrg').value)||0;
+  const pem = document.getElementById('sk-pem').value.trim()||'Pembeli Umum';
+  const tgl = document.getElementById('sk-tgl').value;
+  const ket = document.getElementById('sk-ket').value.trim();
+  if(!pid||!jml||jml<1) { toast('Pilih produk & isi jumlah','e'); return; }
+  if(!tgl) { toast('Tanggal wajib diisi','e'); return; }
+  const snap = await getDoc(doc(db,'produk',pid));
+  if(!snap.exists()) return;
+  const p = snap.data();
+  if(jml > p.stok) { toast(`Stok tidak cukup! Tersedia: ${p.stok} ${p.satuan}`,'e'); return; }
+  const newStok = p.stok - jml;
+  await updateDoc(doc(db,'produk',pid), { stok: newStok, updated: serverTimestamp() });
+  await addDoc(collection(db,'mutasi'), { produk_id:pid, produk_nama:p.nama, tipe:'keluar', jumlah:jml, harga:hrg, pihak:pem, tanggal:tgl, keterangan:ket, created_at:serverTimestamp() });
+  if(newStok <= (p.stok_min||0)) toast(`⚠️ Stok ${p.nama} menipis! Sisa: ${newStok} ${p.satuan}`,'e');
+  else toast(`-${jml} ${p.satuan} berhasil dicatat`);
+  goBack(); loadHome();
+};
+
+// ── MUTASI ──
+async function renderMutasi() {
+  const q = (document.getElementById('mut-q')?.value||'').toLowerCase();
+  const snap = await getDocs(collection(db,'mutasi'));
+  let muts = snap.docs.map(d=>({id:d.id,...d.data()}));
+  muts.sort((a,b)=>{
+    const ta = a.created_at?.toDate?.()??new Date(0);
+    const tb = b.created_at?.toDate?.()??new Date(0);
+    return tb - ta;
+  });
+  if(mutFilter!=='Semua') muts = muts.filter(m=>m.tipe===mutFilter);
+  if(q) muts = muts.filter(m=>(m.produk_nama||'').toLowerCase().includes(q)||(m.pihak||'').toLowerCase().includes(q));
+  const el = document.getElementById('mut-list');
+  if(!muts.length) { el.innerHTML='<div class="empty"><i class="ti ti-arrows-exchange"></i><p>Belum ada mutasi</p></div>'; return; }
+  el.innerHTML = muts.map(m=>`
+    <div class="mi">
+      <div class="mi-ic ${m.tipe==='masuk'?'ic-g':'ic-r'}"><i class="ti ti-arrow-${m.tipe==='masuk'?'down':'up'}-circle"></i></div>
+      <div class="mi-info">
+        <div class="mi-name">${m.produk_nama}</div>
+        <div class="mi-sub">${m.pihak||'—'} · ${fmtD(m.created_at)}</div>
+      </div>
+      <div class="mi-r">
+        <div class="badge ${m.tipe==='masuk'?'bg':'br'}">${m.tipe==='masuk'?'Masuk':'Keluar'}</div>
+        <div class="mi-qty" style="color:${m.tipe==='masuk'?'var(--green)':'var(--red)'}">${m.tipe==='masuk'?'+':'-'}${m.jumlah}</div>
+      </div>
+    </div>`).join('');
+}
+window.renderMutasi = renderMutasi;
+
+window.setMutF = function(tipe, el) {
+  mutFilter = tipe;
+  document.querySelectorAll('#p-mutasi .chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  renderMutasi();
+};
+
+// ── LAPORAN ──
+function initLap() {
+  const now = new Date();
+  const y = now.getFullYear(), m = String(now.getMonth()+1).padStart(2,'0');
+  document.getElementById('lap-dr').value = `${y}-${m}-01`;
+  document.getElementById('lap-sp').value = today();
+  document.getElementById('lap-res').style.display = 'none';
+}
+
+window.tampilLap = async function() {
+  const dari   = document.getElementById('lap-dr').value;
+  const sampai = document.getElementById('lap-sp').value;
+  if(!dari||!sampai) { toast('Pilih rentang tanggal','e'); return; }
+  const [mSnap, pSnap] = await Promise.all([getDocs(collection(db,'mutasi')), getDocs(collection(db,'produk'))]);
+  let muts = mSnap.docs.map(d=>({id:d.id,...d.data()}));
+  muts = muts.filter(m=>m.tanggal>=dari&&m.tanggal<=sampai);
+  muts.sort((a,b)=>{ const ta=a.created_at?.toDate?.()??new Date(0); const tb=b.created_at?.toDate?.()??new Date(0); return tb-ta; });
+  lapData = muts;
+  const prods   = pSnap.docs.map(d=>d.data());
+  const menipis = prods.filter(p=>p.stok<=(p.stok_min||0));
+  document.getElementById('lt-m').textContent  = muts.filter(m=>m.tipe==='masuk').reduce((a,m)=>a+m.jumlah,0).toLocaleString('id-ID');
+  document.getElementById('lt-k').textContent  = muts.filter(m=>m.tipe==='keluar').reduce((a,m)=>a+m.jumlah,0).toLocaleString('id-ID');
+  document.getElementById('lt-t').textContent  = muts.length;
+  document.getElementById('lt-mn').textContent = menipis.length;
+  const det = document.getElementById('lap-det');
+  det.innerHTML = !muts.length
+    ? '<div class="empty"><i class="ti ti-database-off"></i><p>Tidak ada data</p></div>'
+    : muts.slice(0,50).map(m=>`
+      <div class="mi">
+        <div class="mi-ic ${m.tipe==='masuk'?'ic-g':'ic-r'}"><i class="ti ti-arrow-${m.tipe==='masuk'?'down':'up'}-circle"></i></div>
+        <div class="mi-info"><div class="mi-name">${m.produk_nama}</div><div class="mi-sub">${m.pihak||'—'} · ${fmtD(m.created_at)}</div></div>
+        <div class="mi-r"><div class="badge ${m.tipe==='masuk'?'bg':'br'}">${m.tipe==='masuk'?'Masuk':'Keluar'}</div><div class="mi-qty" style="color:${m.tipe==='masuk'?'var(--green)':'var(--red)'}">${m.tipe==='masuk'?'+':'-'}${m.jumlah}</div></div>
+      </div>`).join('');
+  document.getElementById('lap-res').style.display = 'block';
+};
+
+window.printLap = function() {
+  const dari=document.getElementById('lap-dr').value, sp=document.getElementById('lap-sp').value;
+  let h=`<html><head><title>Laporan TB. BANGUN GRIYA</title><style>body{font-family:Arial;padding:24px;font-size:13px}h2{margin-bottom:6px}table{width:100%;border-collapse:collapse;margin-top:14px}th,td{border:1px solid #ccc;padding:8px;text-align:left}th{background:#f4f4f4}</style></head><body>
+  <h2>TB. BANGUN GRIYA — Laporan Mutasi Stok</h2><p>Periode: ${dari} s/d ${sp}</p>
+  <table><thead><tr><th>Tanggal</th><th>Produk</th><th>Tipe</th><th>Jumlah</th><th>Pihak</th></tr></thead><tbody>`;
+  for(const m of lapData) h+=`<tr><td>${fmtD(m.created_at)}</td><td>${m.produk_nama}</td><td>${m.tipe}</td><td>${m.jumlah}</td><td>${m.pihak||'—'}</td></tr>`;
+  h+='</tbody></table></body></html>';
+  const w=window.open('','_blank'); w.document.write(h); w.document.close(); w.print();
+};
+
+window.exportCSV = function() {
+  let csv='Tanggal,Produk,Tipe,Jumlah,Pihak,Keterangan\n';
+  for(const m of lapData) csv+=`"${fmtD(m.created_at)}","${m.produk_nama}","${m.tipe}","${m.jumlah}","${m.pihak||''}","${m.keterangan||''}"\n`;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download=`laporan-tbbangungriya-${today()}.csv`; a.click();
+  toast('CSV berhasil diekspor');
+};
+</script>
+</body>
+</html>
